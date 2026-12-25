@@ -1,0 +1,9 @@
+{
+  "name": "Mira Example",
+  "birth": "2001-04-12",
+  "phone": "12345",
+  "email": "mira@example.org",
+  "address": "",
+  "pin": "500001",
+  "confirm": "mira@example.com"
+}

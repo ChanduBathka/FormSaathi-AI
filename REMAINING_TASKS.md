@@ -1,0 +1,5 @@
+# Remaining work
+
+- **Real devices and accessibility.** Check microphone permission prompts, dictation quality, audio playback and installed English, Hindi and Telugu voices on target devices. Check touch interaction, screen-reader navigation and readability on physical phones and tablets. Automated speech events and browser viewports cannot establish these results.
+- **Patram integration is pending.** A live connection needs authorized access, official authentication and request/response documentation, and an approved test environment. The offline alternative needs an authorized installation and a trusted local adapter. Neither was available for verification. Manual import remains available in Developer/Test Mode.
+- **Deployment and submission.** Before a public deployment, address access control, transport security and upload processing isolation for the hosting environment. Refresh the submission archive from the reviewed source before sharing. Deployment and hackathon submission require separate authorization.
