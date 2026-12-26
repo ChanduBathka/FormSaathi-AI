@@ -98,7 +98,7 @@ Both modes limit files to 10 MiB, images to 24 million pixels and PDFs to 50 pag
 
 On loopback, `POST /api/review?mode=blank` or `mode=filled` accepts one multipart document with the X-FormSaathi header set to local. The browser sends a generic filename. Local uploads are buffered in memory and subject to rate and concurrency limits.
 
-For hosting, `HOST=0.0.0.0` with `npm start` enables browser-only document handling and disables the server's upload and adapter paths. The hosted UI keeps file contents on the device. Use HTTPS and follow the [deployment guide](DEPLOYMENT_GUIDE.md). Keep the local upload API on loopback.
+After building, `npm start` listens on `0.0.0.0` using `PORT` or the default `3000`. This enables browser-only document handling and disables the server's upload and adapter paths. For local-only use outside Render, set `HOST=127.0.0.1` or run `npm run dev`. Use HTTPS for hosting and follow the [deployment guide](DEPLOYMENT_GUIDE.md).
 
 ## Developer/Test Mode
 

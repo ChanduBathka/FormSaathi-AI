@@ -26,7 +26,7 @@ npm run build
 npm run test:browser
 ```
 
-Run `npm run dev` for Vite development or `npm start` after building for the production UI. Use one at a time at [http://127.0.0.1:3000](http://127.0.0.1:3000). Stop with Ctrl+C. The default local UI uses a loopback-only, in-memory upload check. Development always binds to loopback.
+Run `npm run dev` for loopback-only Vite development or `npm start` after building for the production UI. Use one at a time at [http://127.0.0.1:3000](http://127.0.0.1:3000). Stop with Ctrl+C. Production listens on all IPv4 interfaces by default. Set `HOST=127.0.0.1` locally to restrict the built app to loopback and enable the local in-memory upload check.
 
 To test only the hosted profile after building, run `node --test deployment-browser.js`. It uses a loopback server and intercepts a simulated HTTPS origin. It checks the browser's requests, OCR, edits, downloads, invalid replacements, PDF password controls and server rejection of file POSTs. It does not create a public service.
 
@@ -50,7 +50,7 @@ The included [render.yaml](render.yaml) specifies these values. The same setting
 | --- | --- | --- |
 | `NODE_VERSION` | `24.x` | Install Node 24 locally. Render uses this variable to select the runtime. |
 | `NODE_ENV` | `production` | Leave unset during development. |
-| `HOST` | `0.0.0.0` | Unset or `127.0.0.1` keeps the listener private. Only `npm start` with `HOST=0.0.0.0` enables hosted mode. |
+| `HOST` | Optional on Render. Production defaults to `0.0.0.0`. | Set `127.0.0.1` for local-only use outside Render. Development always uses loopback. |
 | `PORT` | Use Render's assigned value. Leave unset in the dashboard. | Defaults to `3000`. |
 | `PATRAM_ADAPTER` | Leave unset. Hosted mode ignores it. | Optional trusted offline module for local use only. |
 

@@ -133,12 +133,26 @@ export function createApp(adapter, { hosted = false } = {}) {
   if (!dev) app.use(express.static("dist"));
   return app;
 }
+
+export function listenOptions(env, development = false) {
+  // Render supplies PORT even when a service was created without render.yaml.
+  // Keep a configured offline adapter local unless hosting is explicit.
+  const configuredHost =
+    env.HOST || (env.PATRAM_ADAPTER ? "127.0.0.1" : "0.0.0.0");
+  const local =
+    development || (env.RENDER !== "true" && configuredHost !== "0.0.0.0");
+  return {
+    host: local ? "127.0.0.1" : "0.0.0.0",
+    port: Number(env.PORT || 3000),
+  };
+}
+
 if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
-  const hosted = !dev && process.env.HOST === "0.0.0.0";
-  const host = hosted ? "0.0.0.0" : "127.0.0.1";
+  const address = listenOptions(process.env, dev);
+  const hosted = address.host === "0.0.0.0";
   if (hosted && !existsSync("dist/index.html"))
     throw Error("Run npm run build before starting the hosted application.");
   const adapter =
@@ -158,10 +172,11 @@ if (
       ).middlewares,
     );
 
-  server.listen(Number(process.env.PORT || 3000), host);
-  server.once("listening", () =>
-    console.log("http://" + host + ":" + server.address().port),
-  );
+  server.listen(address);
+  server.once("listening", () => {
+    const { address, port } = server.address();
+    console.log("http://" + address + ":" + port);
+  });
   server.on("error", (err) => {
     console.error(
       err.code === "EADDRINUSE"
